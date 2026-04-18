@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🔑 Keys Android · Gerador</title>
+  <!-- Fonte & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 10%, #1a1f2e, #0b0d15 90%);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+      color: #eef2fb;
+    }
+
+    .glass-card {
+      background: rgba(18, 25, 40, 0.7);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(90, 180, 255, 0.18);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(70, 160, 255, 0.1) inset;
+      width: 100%;
+      max-width: 750px;
+      padding: 2.5rem 2rem;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 30px 50px -15px #00000080, 0 0 0 1.5px rgba(0, 180, 255, 0.25) inset;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #c0e0ff, #a0d0ff, #7abfff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 i {
+      background: #1e3a5f;
+      padding: 10px;
+      border-radius: 18px;
+      color: #7ac7ff;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 12px #00000033;
+      border: 1px solid #2c5277;
+    }
+
+    .sub-glow {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #b2cef0;
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #2e4b70;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .sub-glow span {
+      background: #162b44;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #aad0ff;
+      border: 1px solid #2f6396;
+    }
+
+    /* Botão principal */
+    .btn-generate {
+      background: linear-gradient(145deg, #102a44, #051a2b);
+      border: 1.5px solid #2a7ab0;
+      color: #e1f0ff;
+      font-weight: 700;
+      font-size: 1.6rem;
+      padding: 1.1rem 2.2rem;
+      border-radius: 70px;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 12px 0 #0a1620, 0 8px 25px #00000070, 0 0 15px #1e90ff55;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      letter-spacing: 1px;
+      backdrop-filter: blur(5px);
+      margin-bottom: 2.5rem;
+      text-transform: uppercase;
+    }
+
+    .btn-generate i {
+      color: #5bb4ff;
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 5px #3f9eff);
+    }
+
+    .btn-generate:hover {
+      background: linear-gradient(145deg, #143e60, #082234);
+      border-color: #4ba3ff;
+      box-shadow: 0 8px 0 #0a1620, 0 12px 30px #000000b0, 0 0 25px #2a9dff;
+      transform: translateY(3px);
+      color: white;
+    }
+
+    .btn-generate:active {
+      transform: translateY(8px);
+      box-shadow: 0 4px 0 #0a1620, 0 8px 20px #000000;
+    }
+
+    /* Container das keys */
+    .keys-wrapper {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.35s ease;
+    }
+
+    .keys-wrapper.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .key-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 5px;
+    }
+
+    /* Cada item de key */
+    .key-item {
+      background: rgba(8, 20, 36, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #1f4b73;
+      border-radius: 60px;
+      padding: 0.6rem 0.8rem 0.6rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 12px #00000033, inset 0 0 0 1px #2e619133;
+      transition: border 0.2s, background 0.2s;
+    }
+
+    .key-item:hover {
+      background: rgba(15, 38, 60, 0.8);
+      border-color: #3d8bce;
+      box-shadow: 0 6px 14px #00000055, 0 0 0 1.5px #3c98e6 inset;
+    }
+
+    .key-code {
+      font-family: 'SF Mono', 'Menlo', 'Monaco', 'Cascadia Code', 'Consolas', monospace;
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      color: #d3ebff;
+      text-shadow: 0 2px 5px #00000070;
+      word-break: break-all;
+    }
+
+    .key-code i {
+      margin-right: 12px;
+      color: #5faee6;
+      font-size: 1.2rem;
+    }
+
+    /* Botão copiar */
+    .copy-btn {
+      background: #153e5a;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 20px;
+      margin-left: 15px;
+      color: #cce6ff;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: 1px solid #3079b3;
+      box-shadow: 0 3px 0 #0a1c2b, 0 2px 8px #0000004d;
+      transition: all 0.1s ease;
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+    }
+
+    .copy-btn i {
+      font-size: 1.1rem;
+      color: #9ccbff;
+    }
+
+    .copy-btn:hover {
+      background: #1f5680;
+      border-color: #60b0ff;
+      box-shadow: 0 2px 0 #0a1c2b, 0 4px 10px #000000;
+      transform: translateY(1px);
+      color: white;
+    }
+
+    .copy-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0a1c2b, 0 3px 8px #000000;
+    }
+
+    .copy-btn.copied {
+      background: #1e7e4b;
+      border-color: #6fdd9c;
+      color: white;
+      pointer-events: none;
+    }
+
+    .copy-btn.copied i {
+      color: #ccffda;
+    }
+
+    /* placeholder / mensagem vazia */
+    .empty-message {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #95b9db;
+      font-size: 1.2rem;
+      font-weight: 400;
+      border: 1px dashed #2b5780;
+      border-radius: 50px;
+      background: #0f233570;
+      backdrop-filter: blur(5px);
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      color: #7b9fc7;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-note i {
+      color: #3f8bcb;
+    }
+
+    /* responsivo */
+    @media (max-width: 500px) {
+      .glass-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .btn-generate {
+        font-size: 1.3rem;
+        padding: 0.9rem 1.2rem;
+      }
+      .key-code {
+        font-size: 1.1rem;
+      }
+      .copy-btn {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+      }
+      .key-item {
+        padding: 0.5rem 0.5rem 0.5rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .key-item {
+        flex-wrap: wrap;
+      }
+      .copy-btn {
+        margin-left: 0;
+        margin-top: 6px;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glass-card">
+  <h1>
+    <i class="fab fa-android"></i> 
+    KEYS ANDROID
+    <i class="fas fa-key" style="margin-left: auto; font-size: 1.5rem; opacity: 0.7;"></i>
+  </h1>
+  <div class="sub-glow">
+    <span><i class="fas fa-shield-alt"></i> licenças exclusivas</span>
+    <span><i class="far fa-copy"></i> toque para copiar</span>
+  </div>
+
+  <!-- Botão principal -->
+  <button class="btn-generate" id="generateKeyBtn">
+    <i class="fas fa-bolt"></i> Gerar Key
+    <i class="fas fa-arrow-right"></i>
+  </button>
+
+  <!-- Área onde as keys aparecem -->
+  <div id="keysContainer" class="keys-wrapper">
+    <!-- Conteúdo dinâmico inserido via JS -->
+    <div class="empty-message">
+      <i class="fas fa-fingerprint" style="font-size: 2rem; opacity: 0.6; margin-bottom: 10px; display: block;"></i>
+      Clique em <strong>"Gerar Key"</strong> para revelar as chaves Android.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-check-circle"></i> FFH4X · premium 
+    <i class="fas fa-circle" style="font-size: 0.3rem; align-self: center;"></i> 
+    <i class="fas fa-mobile-alt"></i> compatível
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ----- Lista de keys (conforme especificado) -----
+    const ANDROID_KEYS = [
+      "FFH4X-CHCRPH",
+      "FFH4X-GFOTLV",
+      "FFH4X-DRTXMD",
+      "FFH4X-WBXOYT",
+      "FFH4X-TCUXUO",
+      "FFH4X-PEGEYQ",
+      "FFH4X-RFMOKB",
+      "FFH4X-GNDANK"
+    ];
+
+    // Elementos do DOM
+    const generateBtn = document.getElementById('generateKeyBtn');
+    const container = document.getElementById('keysContainer');
+
+    // Flag para evitar múltiplas renderizações desnecessárias (mas pode regenerar)
+    // Vamos permitir que ao clicar novamente, recrie a lista (bom para atualizar)
+
+    // Função que constrói a lista de keys com botões de copiar
+    function renderKeys() {
+      // Limpa container
+      container.innerHTML = '';
+      
+      // Cria a div grid que vai conter os itens
+      const gridDiv = document.createElement('div');
+      gridDiv.className = 'key-grid';
+
+      // Para cada key, cria o item
+      ANDROID_KEYS.forEach((keyString) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'key-item';
+
+        // Parte esquerda: ícone + código
+        const codeSpan = document.createElement('span');
+        codeSpan.className = 'key-code';
+        codeSpan.innerHTML = `<i class="fas fa-ticket-alt"></i> ${keyString}`;
+        
+        // Botão copiar
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-btn';
+        copyBtn.setAttribute('aria-label', 'Copiar chave');
+        copyBtn.innerHTML = `<i class="far fa-clipboard"></i> <span>Copiar</span>`;
+        
+        // Evento de cópia
+        copyBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          
+          // Copia a key para a área de transferência
+          navigator.clipboard.writeText(keyString).then(() => {
+            // Feedback visual: muda texto e ícone temporariamente
+            const originalHTML = copyBtn.innerHTML;
+            copyBtn.classList.add('copied');
+            copyBtn.innerHTML = `<i class="fas fa-check"></i> <span>Copiado!</span>`;
+            
+            // Reverte após 1.8 segundos
+            setTimeout(() => {
+              copyBtn.classList.remove('copied');
+              copyBtn.innerHTML = originalHTML;
+            }, 1800);
+          }).catch(err => {
+            // Fallback caso clipboard falhe (raro)
+            alert('Não foi possível copiar. Selecione manualmente: ' + keyString);
+          });
+        });
+
+        itemDiv.appendChild(codeSpan);
+        itemDiv.appendChild(copyBtn);
+        gridDiv.appendChild(itemDiv);
+      });
+
+      container.appendChild(gridDiv);
+      
+      // Adiciona classe 'show' para animação suave (já está visível)
+      // Força reflow para animação
+      container.classList.add('show');
+    }
+
+    // Ao clicar no botão "Gerar Key"
+    generateBtn.addEventListener('click', function() {
+      // Renderiza as keys (substitui conteúdo)
+      renderKeys();
+      
+      // Efeito extra: dá um pequeno destaque no botão
+      generateBtn.style.transform = 'translateY(5px)';
+      setTimeout(() => generateBtn.style.transform = '', 120);
+    });
+
+    // Opcional: já deixar preparado para mostrar se quiser pré-carregar? 
+    // Prefere que só apareça após clique, então mantemos placeholder.
+    // Mas se o usuário clicar, a lista substitui o placeholder.
+
+    // Pequeno ajuste: caso queira garantir que a classe 'show' não suma se recriar
+    // Já está incluso.
+    
+    // Caso o usuário clique novamente, as keys são recriadas e o efeito de cópia continua funcional.
+    // Se preferir que o botão só gere uma vez, pode desabilitar, mas é melhor permitir regenerar.
+    // Nada impede de clicar de novo, e a lista é recriada limpa.
+    
+    // Bônus: se a pessoa quiser copiar via teclado ou toque, tudo certo.
+    
+  })();
+</script>
+
+<!-- Pequeno fallback para navegadores antigos (clipboard) -->
+<script>
+  // Garantia extra para navegadores que bloqueiam clipboard sem interação direta.
+  // O evento já é disparado por clique do botão, então está ok.
+  (function secondaryCheck() {
+    // Apenas um lembrete silencioso: se clipboard falhar, o catch já exibe alerta.
+    console.log('✨ Keys Android · Pronto para gerar e copiar.');
+  })();
+</script>
+
+</body>
+</html>
